@@ -28,11 +28,6 @@ A controlled comparison between a regularized scikit-learn baseline (`LogisticRe
   - `True: 1 | Pred: 0 | Probs: [0.659, 0.331, 0.010]` — new misclassification introduced after overfitting began.
 - **Why it happened:** `SimpleMLP` has **275 trainable parameters** on only 142 training rows with no L2 regularization (`weight_decay=0`) or early stopping. Train loss kept falling from `0.0344` (Epoch 40) to `0.0044` (Epoch 100), while test loss bottomed out around `0.0741` (Epoch 80) and ticked back up to `0.0782` (Epoch 100).
 
-## Saved Artifacts
-- `models/logreg_baseline.joblib` — fitted `StandardScaler` + `LogisticRegression` pipeline
-- `models/simple_mlp.pt` — PyTorch `SimpleMLP` weights (`state_dict`)
-- `models/mlp_scaler.joblib` — fitted `StandardScaler` paired with `simple_mlp.pt`
-- `results/loss_curve.png` — train vs. test cross-entropy loss curve across 100 epochs
 
 ## How to Run
 ```bash
