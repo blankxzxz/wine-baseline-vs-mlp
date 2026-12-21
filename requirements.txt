@@ -1,6 +1,6 @@
+fastapi==0.139.0
+uvicorn==0.51.0
 numpy
-pandas
 scikit-learn
-torch
-matplotlib
 joblib
+mangum
